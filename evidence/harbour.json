@@ -1,0 +1,128 @@
+[
+  {
+    "seq": 6,
+    "hearing": "harbour",
+    "version": 1,
+    "actor": "clerk",
+    "key": "0299eeda-52a8-4fb3-ac47-2bae70eee79d",
+    "command": {
+      "key": "0299eeda-52a8-4fb3-ac47-2bae70eee79d",
+      "version": 0,
+      "action": "open",
+      "start": 0
+    },
+    "snapshot": {
+      "phase": "Active",
+      "version": 1,
+      "letters": [],
+      "trace": [
+        "00000000"
+      ]
+    },
+    "at": "2027-01-01T08:17:40.622Z"
+  },
+  {
+    "seq": 7,
+    "hearing": "harbour",
+    "version": 2,
+    "actor": "clerk",
+    "key": "c31ce541-911d-42e1-8c95-95802fe59f43",
+    "command": {
+      "key": "c31ce541-911d-42e1-8c95-95802fe59f43",
+      "version": 1,
+      "action": "deliver",
+      "letter": "BELL"
+    },
+    "snapshot": {
+      "phase": "Active",
+      "version": 2,
+      "letters": [
+        "BELL"
+      ],
+      "trace": [
+        "00000000",
+        "10000000"
+      ]
+    },
+    "at": "2027-01-01T08:17:40.629Z"
+  },
+  {
+    "seq": 8,
+    "hearing": "harbour",
+    "version": 3,
+    "actor": "clerk",
+    "key": "cf09dbac-c70e-4af8-b9ac-1dca3a43a1bb",
+    "command": {
+      "key": "cf09dbac-c70e-4af8-b9ac-1dca3a43a1bb",
+      "version": 2,
+      "action": "deliver",
+      "letter": "VOID"
+    },
+    "snapshot": {
+      "phase": "Active",
+      "version": 3,
+      "letters": [
+        "BELL",
+        "VOID"
+      ],
+      "trace": [
+        "00000000",
+        "10000000",
+        "10000010"
+      ]
+    },
+    "at": "2027-01-01T08:17:40.646Z"
+  },
+  {
+    "seq": 9,
+    "hearing": "harbour",
+    "version": 4,
+    "actor": "inspector",
+    "key": "8230d8a0-0fd1-4567-a8ef-771d902070b1",
+    "command": {
+      "key": "8230d8a0-0fd1-4567-a8ef-771d902070b1",
+      "version": 3,
+      "action": "seal"
+    },
+    "snapshot": {
+      "phase": "Sealed",
+      "version": 4,
+      "letters": [
+        "BELL",
+        "VOID"
+      ],
+      "trace": [
+        "00000000",
+        "10000000",
+        "10000010"
+      ]
+    },
+    "at": "2027-01-01T08:17:40.654Z"
+  },
+  {
+    "seq": 10,
+    "hearing": "harbour",
+    "version": 5,
+    "actor": "judge",
+    "key": "657274bc-41ba-4976-bbc3-41769fc7e21d",
+    "command": {
+      "key": "657274bc-41ba-4976-bbc3-41769fc7e21d",
+      "version": 4,
+      "action": "publish"
+    },
+    "snapshot": {
+      "phase": "Published",
+      "version": 5,
+      "letters": [
+        "BELL",
+        "VOID"
+      ],
+      "trace": [
+        "00000000",
+        "10000000",
+        "10000010"
+      ]
+    },
+    "at": "2027-01-01T08:17:40.664Z"
+  }
+]

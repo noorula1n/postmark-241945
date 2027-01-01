@@ -67,6 +67,12 @@ export async function init() {
   if (cache)
     void cache.connect().catch(() => console.warn("Cache unavailable"));
 }
+const canonical = (c: Command) =>
+  JSON.stringify(
+    Object.entries(c)
+      .filter(([, v]) => v !== undefined)
+      .sort(),
+  );
 @Injectable()
 export class Ledger {
   private tail = Promise.resolve();
@@ -77,7 +83,9 @@ export class Ledger {
   }
   async read(id: string, cut?: number) {
     const k = "hearing:" + id;
-    const cached = cache?.isReady ? await cache.get(k).catch(() => null) : null;
+    const live = cut === undefined;
+    const cached =
+      live && cache?.isReady ? await cache.get(k).catch(() => null) : null;
     if (cached) {
       hits.inc({ result: "hit" });
       return JSON.parse(cached);
@@ -93,7 +101,7 @@ export class Ledger {
           ?.snapshot ?? opening();
     }
     const data = view(state);
-    if (cache?.isReady)
+    if (live && cache?.isReady)
       await cache.set(k, JSON.stringify(data), { EX: 20 }).catch(() => null);
     return data;
   }
@@ -113,9 +121,9 @@ export class Ledger {
         const journal = manager.getRepository(Decision);
         const prev = await journal.findOneBy({ hearing: id, key: c.key });
         if (prev) {
-          if (prev.actor !== actor || prev.command.action !== c.action)
+          if (prev.actor !== actor || canonical(prev.command) !== canonical(c))
             throw new ConflictException("Key taken");
-          return view(hearing.state);
+          return view(prev.snapshot);
         }
         hearing.state = decide(hearing.state, c, actor);
         await repo.save(hearing);

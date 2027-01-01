@@ -38,10 +38,21 @@ export class Bulletin {
   @Column("simple-json") summary!: object;
 }
 export function visible(notes: Note[]) {
-  const active = new Map<string, Note>();
-  for (const note of notes) {
-    if (note.op === "add") active.set(note.text, note);
-    else if (note.seen.length) active.delete(note.text);
+  // Observed-remove set: a removal wins only over the tags it named, in any arrival order.
+  const label = (n: Note, tag: string) =>
+    JSON.stringify([n.version, n.text.trim(), tag]);
+  const removed = new Set(
+    notes
+      .filter((n) => n.op === "remove")
+      .flatMap((n) => n.seen.map((t) => label(n, t))),
+  );
+  const active = new Map<string, Note & { tags: string[] }>();
+  for (const n of notes) {
+    if (n.op !== "add" || removed.has(label(n, n.tag))) continue;
+    const k = JSON.stringify([n.version, n.text.trim()]);
+    const entry = active.get(k) ?? { ...n, text: n.text.trim(), tags: [] };
+    entry.tags.push(n.tag);
+    active.set(k, entry);
   }
   return [...active.values()];
 }

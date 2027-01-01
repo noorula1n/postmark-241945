@@ -1,0 +1,73 @@
+[
+  {
+    "ids": [
+      "A",
+      "D"
+    ],
+    "cost": 5,
+    "longest": 10
+  },
+  {
+    "ids": [
+      "A",
+      "C",
+      "D"
+    ],
+    "cost": 6,
+    "longest": 9
+  },
+  {
+    "ids": [
+      "D",
+      "E"
+    ],
+    "cost": 6,
+    "longest": 10
+  },
+  {
+    "ids": [
+      "B",
+      "C",
+      "D",
+      "H"
+    ],
+    "cost": 7,
+    "longest": 7
+  },
+  {
+    "ids": [
+      "A",
+      "D",
+      "H"
+    ],
+    "cost": 7,
+    "longest": 9
+  },
+  {
+    "ids": [
+      "C",
+      "D",
+      "E"
+    ],
+    "cost": 7,
+    "longest": 9
+  },
+  {
+    "ids": [
+      "A",
+      "E"
+    ],
+    "cost": 7,
+    "longest": 10
+  },
+  {
+    "ids": [
+      "A",
+      "C",
+      "D",
+      "F"
+    ],
+    "cost": 7,
+    "longest": 15
+  }
+]
