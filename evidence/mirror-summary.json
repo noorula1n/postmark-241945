@@ -1,0 +1,28 @@
+{
+  "title": "The cancellation that cancelled itself",
+  "accepted": false,
+  "fixed": [],
+  "runs": [
+    {
+      "initial": "0000000",
+      "states": 4,
+      "transitions": 4,
+      "terminal": [],
+      "accepted": false
+    },
+    {
+      "initial": "0000100",
+      "states": 4,
+      "transitions": 4,
+      "terminal": [],
+      "accepted": false
+    },
+    {
+      "initial": "1010000",
+      "states": 12,
+      "transitions": 20,
+      "terminal": [],
+      "accepted": false
+    }
+  ]
+}

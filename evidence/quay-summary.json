@@ -1,0 +1,38 @@
+{
+  "title": "The charter of Paper Quay",
+  "accepted": false,
+  "fixed": [
+    "10000010",
+    "11101101"
+  ],
+  "runs": [
+    {
+      "initial": "00000000",
+      "states": 4,
+      "transitions": 4,
+      "terminal": [
+        "10000010"
+      ],
+      "accepted": false
+    },
+    {
+      "initial": "01000000",
+      "states": 14,
+      "transitions": 19,
+      "terminal": [
+        "10000010",
+        "11101101"
+      ],
+      "accepted": false
+    },
+    {
+      "initial": "10000010",
+      "states": 1,
+      "transitions": 0,
+      "terminal": [
+        "10000010"
+      ],
+      "accepted": false
+    }
+  ]
+}
