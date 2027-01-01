@@ -1,0 +1,8 @@
+{
+"title":"The cancellation that cancelled itself",
+"letters":["ACK","BAN","COPY","FERRY","NOTICE","PRESS","WRIT"],
+"rules":["M1: NOTICE <- !ACK & !BAN","M2: ACK <- NOTICE","M3: COPY <- WRIT","M4: WRIT <- COPY","M5: PRESS <- BAN & !ACK","M6: FERRY <- PRESS","M7: WRIT <- BAN"],
+"starts":[[],["NOTICE"],["ACK","COPY"]],
+"required":["PRESS","FERRY"],"forbidden":["ACK","NOTICE"],"alarm":["PRESS","NOTICE"],
+"permits":[{"id":"A","cost":2,"cut":"M1"},{"id":"B","cost":1,"cut":"M2"},{"id":"C","cost":3,"add":"BAN"},{"id":"D","cost":4,"add":"BAN"},{"id":"E","cost":3,"add":"PRESS"},{"id":"F","cost":1,"cut":"M4"},{"id":"G","cost":2,"add":"WRIT"}]
+}

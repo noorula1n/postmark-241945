@@ -1,0 +1,1 @@
+[{"action":"open","start":1},{"action":"deliver","letter":"ACK"},{"action":"deliver","letter":"NOTICE"},{"action":"deliver","letter":"ACK"},{"action":"deliver","letter":"NOTICE"},{"action":"seal"},{"action":"publish"}]

@@ -1,0 +1,9 @@
+{
+"title":"The charter of Paper Quay",
+"letters":["BELL","COPY","FERRY","INK","PRESS","SEAL","VOID","WRIT"],
+"rules":["R1: BELL <- TRUE","R2: COPY <- WRIT","R3: WRIT <- COPY","R4: WRIT <- INK & BELL","R5: SEAL <- WRIT & !VOID","R6: PRESS <- SEAL","R7: VOID <- !COPY & !INK","R8: FERRY <- PRESS & !VOID"],
+"starts":[[],["COPY"],["BELL","VOID"]],
+"required":["FERRY","PRESS"],"forbidden":["VOID"],"alarm":["VOID","PRESS"],
+"permits":[
+{"id":"A","cost":3,"add":"INK"},{"id":"B","cost":2,"add":"WRIT"},{"id":"C","cost":1,"cut":"R7"},{"id":"D","cost":2,"add":"COPY"},{"id":"E","cost":4,"add":"INK"},{"id":"F","cost":1,"cut":"R2"},{"id":"G","cost":3,"add":"SEAL"},{"id":"H","cost":2,"cut":"R7"}]
+}
